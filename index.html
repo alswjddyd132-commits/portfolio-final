@@ -10,44 +10,24 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Pretendard',sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; word-break:keep-all; }
 .wrap { max-width:820px; margin:0 auto; padding:64px 20px 80px; }
-header { margin-bottom:40px; }
+header { margin-bottom:36px; }
 .kicker { font-size:.8em; font-weight:700; color:var(--accent); letter-spacing:.05em; }
-h1 { font-size:2.4em; font-weight:900; letter-spacing:-.03em; line-height:1.2; margin:6px 0 10px; }
-.who { color:var(--sub); font-weight:600; }
-.list { list-style:none; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-.item { display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; padding:18px 22px; }
-.item + .item { border-top:1px dashed var(--line); }
-.item.group { align-items:start; }
-.no { font-size:.85em; font-weight:700; color:var(--faint); }
-.tag { font-weight:800; color:var(--accent); margin-right:6px; }
-.name { font-weight:800; }
-.desc { display:block; font-size:.88em; color:var(--sub); margin-top:2px; }
-.subs { list-style:none; margin-top:10px; display:grid; gap:8px; }
-.subs li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 14px; background:var(--bg); border-radius:10px; font-size:.93em; font-weight:600; }
-.btn { font-size:.85em; font-weight:700; text-decoration:none; color:var(--accent); background:var(--soft); border-radius:999px; padding:4px 14px; white-space:nowrap; }
-a.btn:hover { background:var(--accent); color:#fff; }
-.btn.wait { color:var(--faint); background:var(--bg); }
-.tagline { margin-top:6px; font-weight:700; color:var(--sub); }
+h1 { font-size:2.4em; font-weight:900; letter-spacing:-.03em; line-height:1.2; margin:6px 0 12px; }
+.who { font-weight:800; font-size:1.1em; }
+.tagline { color:var(--sub); font-weight:600; }
 .tagline em { font-style:normal; color:var(--accent); }
-.mail { display:inline-block; margin-top:8px; color:var(--sub); text-decoration:none; font-size:.92em; }
+.mail { display:inline-block; margin-top:6px; color:var(--sub); text-decoration:none; font-size:.92em; }
 .mail:hover { color:var(--accent); }
-h2 { font-size:1.35em; font-weight:900; margin:44px 0 14px; display:flex; align-items:center; gap:12px; }
-h2::after { content:""; flex:1; height:1px; background:var(--line); }
-.rows { list-style:none; }
-.rows li { display:grid; grid-template-columns:150px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
-.rows .when { font-size:.88em; color:var(--faint); font-weight:600; padding-top:2px; }
-.rows .what { font-weight:700; }
-.rows .what span { display:block; font-weight:500; font-size:.92em; color:var(--sub); }
-.proj { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px 12px 12px 6px; padding:22px 26px; margin-bottom:14px; }
-.proj-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:10px; }
-.proj-top h3 { font-size:1.25em; font-weight:800; }
-.proj-top span { font-size:.85em; color:var(--faint); flex-shrink:0; }
-.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.chips span { font-size:.85em; font-weight:600; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 12px; }
-.chips b { color:var(--ink); }
-.proj ul { margin-left:20px; color:#333843; }
+.weeks { list-style:none; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.weeks li + li { border-top:1px dashed var(--line); }
+.week { display:grid; grid-template-columns:72px 1fr auto; gap:16px; align-items:center; padding:18px 22px; color:inherit; text-decoration:none; transition:background .2s; }
+a.week:hover { background:#faf9f6; }
+a.week:hover .go { background:var(--accent); color:#fff; }
+.wk { font-weight:900; color:var(--accent); }
+.title { font-weight:800; font-size:1.05em; }
+.go { font-size:.85em; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:4px 14px; white-space:nowrap; transition:background .2s, color .2s; }
 footer { margin-top:40px; font-size:.82em; color:var(--faint); }
-@media (max-width:600px) { .rows li { grid-template-columns:1fr; gap:2px; } .proj-top { flex-direction:column; gap:0; } h1 { font-size:1.9em; } .item { grid-template-columns:30px 1fr; } .item > .btn { grid-column:2; justify-self:start; } }
+@media (max-width:600px) { h1 { font-size:1.9em; } .week { grid-template-columns:56px 1fr; } .go { display:none; } }
 </style>
 </head>
 <body>
@@ -60,70 +40,10 @@ footer { margin-top:40px; font-size:.82em; color:var(--faint); }
     <a class="mail" href="mailto:ddas132@naver.com">ddas132@naver.com ↗</a>
   </header>
 
-  <h2>학력</h2>
-  <ul class="rows">
-    <li><span class="when">2022.03 – 현재</span><span class="what">유한대학교<span>게임콘텐츠 전공</span></span></li>
-    <li><span class="when">2019.03 – 2022.02</span><span class="what">광영고등학교<span>졸업</span></span></li>
+  <ul class="weeks">
+    <li><a class="week" href="week2/"><span class="wk">2주차</span><span class="title">포트폴리오에 들어갈 내용 작성해보기</span><span class="go">보기 →</span></a></li>
+    <li><a class="week" href="week3/"><span class="wk">3주차</span><span class="title">어떤 책을 공부할 것인가?</span><span class="go">보기 →</span></a></li>
   </ul>
-
-  <h2>프로젝트 경험</h2>
-  <article class="proj">
-    <div class="proj-top"><h3>QUADRANT</h3><span>2026.03 – 2026.06</span></div>
-    <div class="chips"><span><b>구분</b> 기능 개발</span><span><b>역할</b> 기획 및 기능 개발 (4인 팀)</span><span><b>사용 기술</b> Unity, GitHub</span></div>
-    <ul><li>지도 화면, UI 구현</li><li>유닛 밸런싱 및 테스트 진행</li></ul>
-  </article>
-  <article class="proj">
-    <div class="proj-top"><h3>Target Color</h3><span>2025.09 – 2025.12</span></div>
-    <div class="chips"><span><b>구분</b> 기획 / 문서</span><span><b>역할</b> 기획 및 QA (5인 팀)</span><span><b>장르</b> 보드게임</span></div>
-    <ul><li>보드게임 카드 이미지 제작</li><li>밸런싱 및 QA</li></ul>
-  </article>
-
-  <h2>과제</h2>
-
-  <ol class="list">
-    <li class="item">
-      <span class="no">01</span>
-      <div><span class="tag">[공부]</span><span class="name">공부 기록</span><span class="desc">『Game QA: 성공적인 게임의 숨은 조력자』 목차 정리</span></div>
-      <a class="btn" href="study/" target="_blank" rel="noopener">링크 ↗</a>
-    </li>
-    <li class="item">
-      <span class="no">02</span>
-      <div><span class="tag">[이벤트 기획]</span><span class="name">이벤트 만들기</span></div>
-      <span class="btn wait">준비 중</span>
-    </li>
-    <li class="item">
-      <span class="no">03</span>
-      <div><span class="tag">[게임 플레이]</span><span class="name">게임 플레이 이력</span></div>
-      <span class="btn wait">준비 중</span>
-    </li>
-    <li class="item">
-      <span class="no">04</span>
-      <div><span class="tag">[데이터 분석]</span><span class="name">자료를 보고 분석</span></div>
-      <span class="btn wait">준비 중</span>
-    </li>
-    <li class="item group">
-      <span class="no">05</span>
-      <div>
-        <span class="tag">[게임 분석]</span><span class="name">게임 분석</span>
-        <ul class="subs">
-          <li><span>트릭컬 리바이브</span><span class="btn wait">준비 중</span></li>
-          <li><span>도깨비의 세계</span><span class="btn wait">준비 중</span></li>
-          <li><span>승리의 여신: 니케</span><span class="btn wait">준비 중</span></li>
-          <li><span>소드 × 스태프 : 화산귀환 콜라보</span><span class="btn wait">준비 중</span></li>
-        </ul>
-      </div>
-    </li>
-    <li class="item">
-      <span class="no">06</span>
-      <div><span class="tag">[기획 제목]</span><span class="name">게임 기획서</span></div>
-      <span class="btn wait">준비 중</span>
-    </li>
-    <li class="item">
-      <span class="no">07</span>
-      <div><span class="tag">[게임명]</span><span class="name">간단한 게임</span></div>
-      <span class="btn wait">준비 중</span>
-    </li>
-  </ol>
 
   <footer>© 민정용</footer>
 </main>
