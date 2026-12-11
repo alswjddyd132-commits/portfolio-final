@@ -26,8 +26,27 @@ h1 { font-size:2.4em; font-weight:900; letter-spacing:-.03em; line-height:1.2; m
 .btn { font-size:.85em; font-weight:700; text-decoration:none; color:var(--accent); background:var(--soft); border-radius:999px; padding:4px 14px; white-space:nowrap; }
 a.btn:hover { background:var(--accent); color:#fff; }
 .btn.wait { color:var(--faint); background:var(--bg); }
+.tagline { margin-top:6px; font-weight:700; color:var(--sub); }
+.tagline em { font-style:normal; color:var(--accent); }
+.mail { display:inline-block; margin-top:8px; color:var(--sub); text-decoration:none; font-size:.92em; }
+.mail:hover { color:var(--accent); }
+h2 { font-size:1.35em; font-weight:900; margin:44px 0 14px; display:flex; align-items:center; gap:12px; }
+h2::after { content:""; flex:1; height:1px; background:var(--line); }
+.rows { list-style:none; }
+.rows li { display:grid; grid-template-columns:150px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+.rows .when { font-size:.88em; color:var(--faint); font-weight:600; padding-top:2px; }
+.rows .what { font-weight:700; }
+.rows .what span { display:block; font-weight:500; font-size:.92em; color:var(--sub); }
+.proj { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px 12px 12px 6px; padding:22px 26px; margin-bottom:14px; }
+.proj-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:10px; }
+.proj-top h3 { font-size:1.25em; font-weight:800; }
+.proj-top span { font-size:.85em; color:var(--faint); flex-shrink:0; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.chips span { font-size:.85em; font-weight:600; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 12px; }
+.chips b { color:var(--ink); }
+.proj ul { margin-left:20px; color:#333843; }
 footer { margin-top:40px; font-size:.82em; color:var(--faint); }
-@media (max-width:600px) { h1 { font-size:1.9em; } .item { grid-template-columns:30px 1fr; } .item > .btn { grid-column:2; justify-self:start; } }
+@media (max-width:600px) { .rows li { grid-template-columns:1fr; gap:2px; } .proj-top { flex-direction:column; gap:0; } h1 { font-size:1.9em; } .item { grid-template-columns:30px 1fr; } .item > .btn { grid-column:2; justify-self:start; } }
 </style>
 </head>
 <body>
@@ -35,8 +54,30 @@ footer { margin-top:40px; font-size:.82em; color:var(--faint); }
   <header>
     <span class="kicker">PORTFOLIO</span>
     <h1>포트폴리오 최종과제</h1>
-    <p class="who">민정용 · 유한대학교 게임콘텐츠 전공</p>
+    <p class="who">민정용</p>
+    <p class="tagline">기획의 의도를 <em>구조적으로 검증</em>하는 QA</p>
+    <a class="mail" href="mailto:ddas132@naver.com">ddas132@naver.com ↗</a>
   </header>
+
+  <h2>학력</h2>
+  <ul class="rows">
+    <li><span class="when">2022.03 – 현재</span><span class="what">유한대학교<span>게임콘텐츠 전공</span></span></li>
+    <li><span class="when">2019.03 – 2022.02</span><span class="what">광영고등학교<span>졸업</span></span></li>
+  </ul>
+
+  <h2>프로젝트 경험</h2>
+  <article class="proj">
+    <div class="proj-top"><h3>QUADRANT</h3><span>2026.03 – 2026.06</span></div>
+    <div class="chips"><span><b>구분</b> 기능 개발</span><span><b>역할</b> 기획 및 기능 개발 (4인 팀)</span><span><b>사용 기술</b> Unity, GitHub</span></div>
+    <ul><li>지도 화면, UI 구현</li><li>유닛 밸런싱 및 테스트 진행</li></ul>
+  </article>
+  <article class="proj">
+    <div class="proj-top"><h3>Target Color</h3><span>2025.09 – 2025.12</span></div>
+    <div class="chips"><span><b>구분</b> 기획 / 문서</span><span><b>역할</b> 기획 및 QA (5인 팀)</span><span><b>장르</b> 보드게임</span></div>
+    <ul><li>보드게임 카드 이미지 제작</li><li>밸런싱 및 QA</li></ul>
+  </article>
+
+  <h2>과제</h2>
 
   <ol class="list">
     <li class="item">
