@@ -7,21 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
 <style>
 
 :root{
-  --bg:#f4f6fa; --surface:#ffffff; --ink:#18213a; --muted:#5d6782;
-  --line:#dde2ec; --accent:#f07a1a; --accent-soft:#fde7d4;
-  --trust:#1f9d8a; --trust-soft:#d6f1ec; --warn:#d6453d;
-  --display:"Do Hyeon","Noto Sans KR",sans-serif;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --bg:#f5f3ee; --surface:#ffffff; --ink:#16181d; --muted:#5b616e;
+  --line:#e3e0d8; --accent:#2563eb; --accent-soft:#e6edfd;
+  --trust:#16a34a; --trust-soft:#dcfce7; --warn:#dc2626;
+  --display:"Pretendard",sans-serif;
+  --body:"Pretendard",sans-serif;
   color-scheme:light;
 }
 
 :root[data-theme="dark"]{
   --bg:#0f1424; --surface:#182036; --ink:#e9edf7; --muted:#9aa4c0;
-  --line:#2a3452; --accent:#ff9440; --accent-soft:#3b2a1e;
-  --trust:#3cc7b1; --trust-soft:#173a37; --warn:#ff6b62; color-scheme:dark;
+  --line:#2a3452; --accent:#3b82f6; --accent-soft:#3b2a1e;
+  --trust:#4ade80; --trust-soft:#173a37; --warn:#ff6b62; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -76,13 +77,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .screen{background:#1d2540;border-radius:22px;padding:18px;color:#eef1f8;font-size:13px}
 .screen h4{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between}
 .gauge{height:14px;border-radius:999px;background:#33406a;overflow:hidden;margin:6px 0 4px}
-.gauge i{display:block;height:100%;width:68.5%;background:linear-gradient(90deg,#ff9440,#ffc04d)}
+.gauge i{display:block;height:100%;width:68.5%;background:linear-gradient(90deg,#3b82f6,#93c5fd)}
 .row{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .cmp{margin:14px 0 4px}
 .bar{height:8px;border-radius:4px;margin:3px 0}
 .bar.p{background:#7d8bb5}
-.bar.m{background:#3cc7b1}
-.btn{display:block;text-align:center;margin-top:14px;padding:10px;border-radius:12px;background:#ff9440;color:#1d2540;font-weight:700}
+.bar.m{background:#4ade80}
+.btn{display:block;text-align:center;margin-top:14px;padding:10px;border-radius:12px;background:#3b82f6;color:#1d2540;font-weight:700}
 .legend{display:flex;gap:12px;font-size:11px;color:#b9c2dc;margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 
@@ -110,6 +111,7 @@ footer ol{padding-left:18px}
 }
 @media (max-width:440px){ .road{grid-template-columns:1fr} .tl{grid-template-columns:1fr 1fr} }
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+h1,h2,h3,.num,.step b{font-weight:800!important;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -247,7 +249,7 @@ footer ol{padding-left:18px}
   <div class="grid2">
     <div class="phone" aria-label="확률 기록 화면 예시">
       <div class="screen">
-        <h4><span>어빌리티 기록</span><span style="color:#3cc7b1">오차 범위 정상</span></h4>
+        <h4><span>어빌리티 기록</span><span style="color:#4ade80">오차 범위 정상</span></h4>
         <div class="row"><span>천장 진행도</span><span>137 / 200</span></div>
         <div class="gauge"><i></i></div>
         <div class="row" style="color:#b9c2dc"><span>최대치 확정까지</span><span>63회</span></div>
@@ -259,7 +261,7 @@ footer ol{padding-left:18px}
         <div class="cmp row"><span>상위 30% 수치</span><span>9.6% · 10.0%</span></div>
         <div class="bar m" style="width:96%"></div><div class="bar p" style="width:100%"></div>
 
-        <div class="legend"><span><i style="background:#3cc7b1"></i>내 기록</span><span><i style="background:#7d8bb5"></i>공시 확률</span></div>
+        <div class="legend"><span><i style="background:#4ade80"></i>내 기록</span><span><i style="background:#7d8bb5"></i>공시 확률</span></div>
         <div class="row" style="margin-top:12px;color:#b9c2dc"><span>서버 누적 사용</span><span>1,284,551회</span></div>
         <span class="btn">훈장 사용하기</span>
       </div>

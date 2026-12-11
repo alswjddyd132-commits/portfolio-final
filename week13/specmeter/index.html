@@ -7,21 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
 <style>
 
 :root{
-  --bg:#F4F6F8;
-  --surface:#FFFFFF;
-  --ink:#16202B;
-  --muted:#5E6B78;
-  --line:#DCE2E8;
-  --accent:#E4572E;
-  --goal:#2B7A9E;
-  --good:#2F9E6A;
-  --warn:#D99A1E;
-  --accent-soft:rgba(228,87,46,.14);
-  --goal-soft:rgba(43,122,158,.14);
-  --f-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --bg:#f5f3ee;
+  --surface:#ffffff;
+  --ink:#16181d;
+  --muted:#5b616e;
+  --line:#e3e0d8;
+  --accent:#2563eb;
+  --goal:#64748b;
+  --good:#16a34a;
+  --warn:#d97706;
+  --accent-soft:rgba(37,99,235,.14);
+  --goal-soft:rgba(100,116,139,.16);
+  --f-body:"Pretendard", sans-serif;
   --f-num:"IBM Plex Mono", ui-monospace, monospace;
   color-scheme:light;
 }
@@ -417,7 +418,7 @@ th.me{color:var(--accent);font-weight:700}
 
   (function(){
     const svg = document.getElementById("weights");
-    const cols = ["var(--accent)","#E98A6B","var(--goal)","#6FA9C2","var(--muted)"];
+    const cols = ["var(--accent)","#93c5fd","var(--goal)","#cbd5e1","var(--muted)"];
     let x = 0;
     AX.forEach((a,i)=>{
       const w = W[i]/100*800;
