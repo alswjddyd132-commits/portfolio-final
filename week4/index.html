@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4주차 · 이벤트 만들기</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root { --bg:#f5f3ee; --panel:#fff; --ink:#16181d; --ink-sub:#5b616e; --ink-faint:#9aa0ab; --line:#e3e0d8; --accent:#2563eb; --accent-soft:#e6edfd; --mono:'JetBrains Mono',ui-monospace,monospace; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Pretendard',sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+.back { display:inline-block; margin-bottom:20px; color:var(--ink-sub); text-decoration:none; font-weight:700; font-size:.9em; }
+.back:hover { color:var(--accent); }
+.doc { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:40px 44px; word-break:keep-all; }
+.kicker { font-family:var(--mono); font-size:.72em; font-weight:700; letter-spacing:.06em; color:var(--accent); }
+.doc h1 { font-size:1.9em; font-weight:900; letter-spacing:-.02em; line-height:1.35; margin:6px 0 18px; }
+.doc h2 { font-size:1.3em; font-weight:800; margin:40px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+
+.doc h3 { font-size:1.08em; font-weight:800; margin:26px 0 8px; color:var(--accent); }
+.doc p { margin-bottom:12px; color:#333843; }
+.doc strong { color:var(--ink); }
+.doc ul, .doc ol { margin:0 0 14px 22px; color:#333843; }
+.doc li { margin-bottom:5px; }
+.doc li > ul, .doc li > ol { margin-top:6px; }
+.doc .sub { font-size:1.1em; font-weight:700; color:var(--ink-sub); margin-top:-10px; }
+.doc blockquote { border-left:4px solid var(--accent); padding:6px 14px; margin:0 0 14px; background:var(--bg); border-radius:0 8px 8px 0; font-weight:700; }
+.doc blockquote p { margin:0; }
+.doc hr { border:none; border-top:1px dashed var(--line); margin:28px 0; }
+.tbl { overflow-x:auto; margin:6px 0 18px; border:1px solid var(--line); border-radius:10px; }
+.doc table { width:100%; border-collapse:collapse; font-size:.92em; }
+.doc th { background:var(--bg); font-weight:800; text-align:left; }
+.doc th, .doc td { padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+.doc tr:last-child td { border-bottom:none; }
+.doc a { color:var(--accent); text-underline-offset:3px; }
+@media (max-width:700px) { .doc { padding:26px 20px; } .doc h1 { font-size:1.5em; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="../">← 포트폴리오로</a>
+<article class="doc">
+<span class="kicker">4주차 · 이벤트 만들기</span>
+<h1>이벤트 기획서</h1>
+<p class="sub">포켓몬GO 인게임 이벤트 제안</p>
+
+<p>작성일: 2026-09-17 · 작성자: 민정용</p>
+<hr />
+<h2>0. 한눈에 보기</h2>
+<ul>
+<li>이건 사람들이 모여서 하는 오프라인 모임이 아니라, <strong>게임사(나이언틱/스코플리)가 앱 안에서 여는 이벤트</strong>를 기획해보는 거다.</li>
+<li>"이벤트 기간에만 나오는 특별 포켓몬"이 핵심 — 실제로 포켓몬GO에 이미 있는 방식(커뮤니티데이 같은 거)을 그대로 참고해서 만들었다.</li>
+</ul>
+<hr />
+<h2>1. 왜 이 트렌드 + 이 방식인가</h2>
+<p>트렌드 코리아 2026 키워드 중 <strong>'근본이즘'</strong>을 골랐다. 유행 따라가기보다 원조·원형으로 돌아가려는 흐름을 말하는 키워드다.</p>
+<p>포켓몬GO는 실제로 이미 "예전 포켓몬을 다시 데려오는" 이벤트를 하고 있다. 예를 들어 2026년 9월 12일에 진행된 <strong>"딥상어동 복각 커뮤니티데이(Community Day Classic)"</strong>가 그런 사례다. 오후 2시~5시 3시간 동안 딥상어동이 대량 출현하고, 색이 다른 개체 확률이 올라가고, 그 포켓몬만 배울 수 있는 특별기술도 있었다. 즉 "근본이즘 = 예전 포켓몬 컴백 이벤트"는 실제로 이미 검증된 이벤트 포맷이라, 이번 기획도 이 구조를 그대로 따라 만들었다.</p>
+<hr />
+<h2>2. 이벤트 개요</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이벤트명</td>
+<td>돌아온 근본템: 1세대 컴백 위크</td>
+</tr>
+<tr>
+<td>기반 트렌드</td>
+<td>근본이즘 — 트렌드 코리아 2026</td>
+</tr>
+<tr>
+<td>참고한 실제 포맷</td>
+<td>포켓몬GO 커뮤니티데이 클래식 (2026.9.12 딥상어동 사례)</td>
+</tr>
+<tr>
+<td>등장 포켓몬</td>
+<td>1세대(오리지널) 인기 포켓몬 중 한 종 선정 (예: 이상해씨, 파이리, 꼬부기 등 스타터 계열)</td>
+</tr>
+<tr>
+<td>장소</td>
+<td>별도 장소 없음 — 전 세계 유저 대상 인게임 이벤트</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>3. 이벤트 안에서 벌어지는 일</h2>
+<ul>
+<li>선정한 1세대 포켓몬이 3시간 동안 평소보다 훨씬 많이 출현</li>
+<li>색이 다른(색차) 개체 확률 상승</li>
+<li>이 기간에만 진화시키면 예전에만 배울 수 있던 "근본 기술"을 배움 (복각 컨셉)</li>
+<li>특별 배경(레트로/도트 느낌)을 가진 개체가 섞여서 등장 → "옛날 감성" 강조</li>
+<li>경험치 or 별의모래 3배 보너스</li>
+<li>이벤트 후반에는 강화된 레이드 보스로도 등장 (혼자 잡던 걸 이제 다 같이 잡아야 함)</li>
+</ul>
+<hr />
+<h2>4. 근본이즘이랑 어떻게 연결되나</h2>
+<ul>
+<li>새로운 포켓몬이 아니라 "다들 알고 있던 원조 포켓몬"을 다시 꺼내온다는 것 자체가 근본이즘</li>
+<li>레트로 배경, 예전 기술 복각 같은 디테일이 "요즘 것보다 원래 있던 것에 더 가치를 둔다"는 트렌드 정서와 맞음</li>
+<li>실제로 게임사가 이미 이런 방식(커뮤니티데이 클래식)을 쓰고 있어서, 트렌드 반영이 억지스럽지 않고 자연스러움</li>
+</ul>
+<hr />
+<h2>5. 기대 효과</h2>
+<ul>
+<li>오래된 유저들은 추억 자극으로 복귀 동기 생김, 신규 유저는 "이런 게 원조구나" 하고 자연스럽게 학습</li>
+<li>기간 한정이라 접속 유도 효과 있음 (실제 커뮤니티데이도 이 이유로 계속 운영되는 포맷)</li>
+<li>별도 장소나 모객 없이 앱 안에서만 진행되니까 기획/운영 부담이 적음</li>
+</ul>
+</article>
+</main>
+</body>
+</html>
