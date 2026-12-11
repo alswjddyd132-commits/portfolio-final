@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15주차 · 간단한 게임 만들기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
+<style>
+
+:root{color-scheme:light;--bg:#f5f3ee;--ink:#16181d;--sub:#5b616e;--card:#ffffff;--line:#e3e0d8;--dark:#16181d;--acc:#2563eb;--acc-l:#6b9bff;--mint:#3ee0b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:900 clamp(34px,6vw,52px)/1.05 Pretendard,sans-serif;margin:0 0 8px;text-wrap:balance}
+h2{font:900 24px/1.2 Pretendard,sans-serif;margin:0 0 10px}
+.lead{color:var(--sub);margin:0 0 24px}
+.learn{background:var(--dark);color:#ececea;border-radius:14px;padding:22px 24px;margin-bottom:22px}
+.learn h2{color:var(--acc-l)}
+.learn ul{margin:0;padding-left:20px}.learn li{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card p,.card ul{margin:0}.card ul{padding-left:20px}.card li{margin:4px 0}
+.wide{grid-column:1/-1}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+.game{background:var(--dark);color:#ececea}
+.stage{position:relative;max-width:640px;margin:0 auto;aspect-ratio:1/1;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px #0008;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0b0c0ecc;padding:20px;gap:10px}
+.ov.hide{display:none}
+.ov h3{color:var(--acc-l)!important;font:900 clamp(34px,8vw,56px)/1 Pretendard,sans-serif;margin:0;color:var(--acc)}
+.ov .big{font:900 clamp(28px,6vw,40px)/1 Pretendard,sans-serif;color:#fff}
+.ov p{margin:0;max-width:420px;color:#c9cbd0}
+button{font:700 17px Pretendard,sans-serif;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--acc);color:#fff;cursor:pointer;margin-top:8px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:640px;margin:16px auto 0;font-size:14px;color:#c9cbd0}
+kbd{background:#24262b;border:1px solid #3a3d44;border-radius:5px;padding:1px 7px;font:13px Pretendard,sans-serif}
+.gtitle{text-align:center;margin-bottom:16px}.gtitle h2{color:var(--acc-l);font-size:32px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.back{display:inline-block;margin-bottom:16px;color:var(--sub);text-decoration:none;font-weight:700;font-size:14px}.back:hover{color:var(--acc)}
+.kicker{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.05em}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <a class="back" href="../">← 포트폴리오로</a>
+  <div class="kicker">15주차</div>
+  <h1>간단한 게임 만들기</h1>
+
+  <div class="learn">
+    <h2>깨달은 점</h2>
+    <ul>
+      <li>그림이 없어도 난이도만 잘 짜면 충분히 재밌다.</li>
+      <li>숫자 하나 바꾸는 것만으로 게임이 완전히 달라진다.</li>
+      <li>피할 수 없는 공격은 어려운 게 아니라 억울한 거다.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>장르</h2><p>회피형 아케이드</p></div>
+    <div class="card"><h2>목적</h2><p>날아오는 탄을 피해 최대한 오래 버티기</p></div>
+    <div class="card wide"><h2>왜 이 게임인가?</h2>
+      <p>규칙은 "피하기" 하나라 누구나 바로 하지만, 오래 버티기는 어렵다. 그래픽 없이 게임의 핵심만으로 승부해보고 싶었다.</p></div>
+    <div class="card wide"><h2>주요 기능과 핵심 구현</h2>
+      <ul>
+        <li>시간이 지날수록 탄이 빨라지고 많아짐</li>
+        <li>4초~42초마다 새 패턴 등장 (확산탄, 탄막 벽, 저격탄, 십자 포위, 유도탄, 원형 폭발)</li>
+        <li>판정점을 작게 만들고, Shift로 정밀 이동</li>
+        <li>생존 시간으로 등급, 최고 기록 저장</li>
+      </ul></div>
+    <div class="card wide"><h2>어려웠던 점</h2>
+      <ul>
+        <li>처음엔 너무 쉬웠다. 속도, 생성 간격, 패턴 타이밍을 계속 다시 맞춤.</li>
+        <li>탄막 벽이 눈앞에서 생기면 못 피해서, 항상 빠져나갈 틈을 남김.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="band game"><div class="wrap">
+  <div class="gtitle"><h2>직접 해보기</h2></div>
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="ov" id="ov">
+      <h3>1초만 더</h3>
+      <p>사방에서 탄이 날아온다.<br>한 발이라도 맞으면 끝. 얼마나 버틸 수 있을까?</p>
+      <button id="startBtn">시작하기</button>
+    </div>
+  </div>
+  <div class="keys">
+    <span><kbd>←↑↓→</kbd> / <kbd>WASD</kbd> 이동</span>
+    <span><kbd>Shift</kbd> 정밀 이동</span>
+    <span><kbd>P</kbd> 일시정지</span>
+    <span><kbd>Space</kbd> 시작/재시작</span>
+    <span>모바일: 화면 드래그</span>
+  </div>
+</div></section>
+
+<script>
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const ov=document.getElementById('ov'),stage=document.getElementById('stage');
+const W=640,H=640;
+function resize(){const d=Math.min(2,window.devicePixelRatio||1),r=stage.clientWidth;cv.width=r*d;cv.height=r*d;}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+
+const RANKS=[[10,'초보'],[20,'견습'],[30,'숙련자'],[45,'베테랑'],[60,'달인'],[90,'전설'],[1e9,'신']];
+const rankOf=t=>RANKS.find(r=>t<r[0])[1];
+let best=0;try{best=+localStorage.getItem('dodge_best')||0}catch(e){}
+
+const keys={};
+let state='ready',P,bullets,t,spawnT,patT,last,msg,msgT,touch=null,hitPos=null;
+function reset(){P={x:W/2,y:H/2,r:4};bullets=[];t=0;spawnT=0;patT=3;msg='';msgT=0;hitPos=null;}
+reset();
+
+function edgePoint(side){
+  const m=20;side=side??Math.floor(Math.random()*4);
+  if(side===0)return{x:Math.random()*W,y:-m};
+  if(side===1)return{x:W+m,y:Math.random()*H};
+  if(side===2)return{x:Math.random()*W,y:H+m};
+  return{x:-m,y:Math.random()*H};
+}
+const speed=()=>Math.min(560,240+t*6);
+function shoot(x,y,ang,v,o={}){bullets.push(Object.assign({x,y,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,r:5,type:'n',life:0},o));}
+const aimAng=(x,y,spread)=>Math.atan2(P.y-y,P.x-x)+(Math.random()-.5)*spread;
+function announce(s){msg=s;msgT=1.2;}
+
+const PATTERNS=[
+  {at:4,name:'확산탄',run(){const e=edgePoint(),a=aimAng(e.x,e.y,0);for(let i=-3;i<=3;i++)shoot(e.x,e.y,a+i*.17,speed()*.9);}},
+  {at:10,name:'탄막 벽',run(){
+    const side=Math.floor(Math.random()*4),horiz=side===0||side===2;
+    const span=horiz?W:H,gap=80,pos=horiz?P.x:P.y;
+    let g=pos+(Math.random()-.5)*260;g=Math.max(gap,Math.min(span-gap,g));
+    const ang=[Math.PI/2,Math.PI,-Math.PI/2,0][side];
+    for(let s=10;s<span;s+=28){if(Math.abs(s-g)<gap/2)continue;
+      const x=horiz?s:(side===1?W+20:-20),y=horiz?(side===0?-20:H+20):s;shoot(x,y,ang,190+t*2,{r:6});}
+  }},
+  {at:16,name:'저격탄',run(){for(let i=0;i<4;i++){const e=edgePoint();bullets.push({x:e.x,y:e.y,vx:0,vy:0,r:4,type:'s',warn:.6+i*.25,life:0,tx:0,ty:0,locked:false});}}},
+  {at:24,name:'십자 포위',run(){const v=speed()*.85;
+    shoot(-20,P.y,0,v);shoot(W+20,P.y,Math.PI,v);shoot(P.x,-20,Math.PI/2,v);shoot(P.x,H+20,-Math.PI/2,v);
+    shoot(-20,-20,Math.atan2(P.y+20,P.x+20),v);shoot(W+20,H+20,Math.atan2(P.y-H-20,P.x-W-20),v);}},
+  {at:32,name:'유도탄',run(){for(let i=0;i<3;i++){const e=edgePoint();shoot(e.x,e.y,aimAng(e.x,e.y,0),230,{type:'h',r:7,homeT:2.2});}}},
+  {at:42,name:'원형 폭발',run(){for(let i=0;i<2;i++){let x,y;do{x=60+Math.random()*(W-120);y=60+Math.random()*(H-120);}while(Math.hypot(x-P.x,y-P.y)<170);bullets.push({x,y,vx:0,vy:0,r:0,type:'ring',warn:.7+i*.4,life:0});}}},
+];
+
+function update(dt){
+  t+=dt;
+  const sp=keys.Shift?105:245;
+  let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+  if(dx&&dy){dx*=.7071;dy*=.7071;}
+  P.x=Math.max(10,Math.min(W-10,P.x+dx*sp*dt));P.y=Math.max(10,Math.min(H-10,P.y+dy*sp*dt));
+
+  spawnT-=dt;
+  if(spawnT<=0){spawnT=Math.max(.06,.32-t*.006);const e=edgePoint();shoot(e.x,e.y,aimAng(e.x,e.y,.3),speed()*(.8+Math.random()*.4));
+    if(Math.random()<Math.min(.7,.2+t*.01)){const f=edgePoint();shoot(f.x,f.y,aimAng(f.x,f.y,1.2),speed());}}
+  patT-=dt;
+  PATTERNS.forEach(p=>{if(!p.shown&&t>=p.at){p.shown=true;announce('새 패턴: '+p.name);}});
+  const unlocked=PATTERNS.filter(p=>t>=p.at);
+  if(patT<=0&&unlocked.length){patT=Math.max(1.3,3.8-t*.05);unlocked[Math.floor(Math.random()*unlocked.length)].run();}
+  if(msgT>0)msgT-=dt;
+
+  for(const b of bullets){
+    b.life+=dt;
+    if(b.type==='s'&&b.warn>0){
+      b.warn-=dt;b.tx=P.x;b.ty=P.y;
+      if(b.warn<=.25&&!b.locked){b.locked=true;b.ang=Math.atan2(b.ty-b.y,b.tx-b.x);}
+      if(b.warn<=0){b.vx=Math.cos(b.ang)*1050;b.vy=Math.sin(b.ang)*1050;}
+      continue;
+    }
+    if(b.type==='ring'){b.warn-=dt;if(b.warn<=0){b.dead=true;const n=20,o=Math.random()*6.28;for(let i=0;i<n;i++)shoot(b.x,b.y,o+i*6.2832/n,170+t*1.5,{r:5});}continue;}
+    if(b.type==='h'&&b.homeT>0){b.homeT-=dt;const cur=Math.atan2(b.vy,b.vx),want=Math.atan2(P.y-b.y,P.x-b.x);
+      let d=want-cur;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+      const turn=Math.max(-2.9*dt,Math.min(2.9*dt,d)),v=Math.hypot(b.vx,b.vy)+60*dt;b.vx=Math.cos(cur+turn)*v;b.vy=Math.sin(cur+turn)*v;}
+    const steps=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/4));
+    for(let i=0;i<steps;i++){
+      b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
+      if(Math.hypot(P.x-b.x,P.y-b.y)<P.r+b.r-1){gameOver(b.x,b.y);return;}
+    }
+  }
+  bullets=bullets.filter(b=>!b.dead&&(b.warn>0||(b.x>-80&&b.x<W+80&&b.y>-80&&b.y<H+80)||b.life<.3));
+}
+
+function drawBullet(b){
+  if(b.type==='ring'){const k=1-Math.min(1,b.warn/.7);ctx.strokeStyle='rgba(255,194,61,.85)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(b.x,b.y,36-k*28,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,194,61,.9)';ctx.beginPath();ctx.arc(b.x,b.y,3,0,7);ctx.fill();return;}
+  if(b.type==='s'&&b.warn>0){
+    ctx.strokeStyle=b.locked?'rgba(255,92,77,.95)':'rgba(255,92,77,.35)';ctx.lineWidth=b.locked?2:1;ctx.setLineDash([8,8]);
+    const ang=b.locked?b.ang:Math.atan2(b.ty-b.y,b.tx-b.x);
+    ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+Math.cos(ang)*1200,b.y+Math.sin(ang)*1200);ctx.stroke();ctx.setLineDash([]);return;}
+  const col=b.type==='s'?'#ff5c4d':b.type==='h'?'#ffc23d':'#f2f2f0';
+  if(b.type==='s'){ctx.strokeStyle='rgba(255,92,77,.45)';ctx.lineWidth=b.r*2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x-b.vx*.03,b.y-b.vy*.03);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();
+  if(b.type==='h'){ctx.strokeStyle='rgba(255,194,61,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,b.r+4,0,7);ctx.stroke();}
+}
+
+function draw(){
+  const s=cv.width/W;ctx.setTransform(s,0,0,s,0,0);
+  ctx.fillStyle='#0d0e10';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=40;i<W;i+=40){ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.moveTo(0,i);ctx.lineTo(W,i);}ctx.stroke();
+  const slow=keys.Shift&&state==='play';
+  ctx.fillStyle='rgba(62,224,176,.18)';ctx.beginPath();ctx.arc(P.x,P.y,16,0,7);ctx.fill();
+  ctx.strokeStyle='#3ee0b0';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(P.x,P.y,10,0,7);ctx.stroke();
+  if(slow){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(P.x,P.y,15,0,7);ctx.stroke();}
+  ctx.fillStyle=slow?'#ffffff':'#3ee0b0';ctx.beginPath();ctx.arc(P.x,P.y,P.r,0,7);ctx.fill();
+  for(const b of bullets)drawBullet(b);
+  if(hitPos){ctx.strokeStyle='#ff5c4d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(hitPos.x,hitPos.y,18,0,7);ctx.stroke();}
+  ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,40);
+  ctx.textBaseline='middle';ctx.font='800 22px Pretendard,sans-serif';
+  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText(t.toFixed(2)+'초',14,21);
+  ctx.textAlign='center';ctx.fillStyle='#3ee0b0';ctx.fillText(rankOf(t),W/2,21);
+  ctx.textAlign='right';ctx.fillStyle='#c9cbd0';ctx.font='800 16px Pretendard,sans-serif';ctx.fillText('최고 '+best.toFixed(2)+'초',W-14,21);
+  if(msgT>0){ctx.globalAlpha=Math.min(1,msgT*2);ctx.fillStyle='#ffc23d';ctx.font='800 28px Pretendard,sans-serif';ctx.textAlign='center';ctx.fillText(msg,W/2,90);ctx.globalAlpha=1;}
+  if(state==='pause'){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='800 40px Pretendard,sans-serif';ctx.textAlign='center';ctx.fillText('일시정지 (P)',W/2,H/2);}
+}
+
+function loop(now){
+  const dt=Math.min(.033,(now-last)/1000||0);last=now;
+  if(state==='play')update(dt);
+  draw();requestAnimationFrame(loop);
+}
+
+function start(){reset();PATTERNS.forEach(p=>p.shown=false);state='play';ov.classList.add('hide');last=performance.now();}
+function gameOver(x,y){
+  state='over';hitPos={x,y};
+  const isBest=t>best;if(isBest){best=t;try{localStorage.setItem('dodge_best',String(best))}catch(e){}}
+  ov.innerHTML='';
+  const h=document.createElement('h3');h.textContent=isBest?'신기록!':'피격!';
+  const b=document.createElement('div');b.className='big';b.textContent=t.toFixed(2)+'초';
+  const p=document.createElement('p');p.textContent='등급: '+rankOf(t)+' · 최고 기록 '+best.toFixed(2)+'초';
+  const btn=document.createElement('button');btn.textContent='1초만 더 도전';btn.onclick=start;
+  ov.append(h,b,p,btn);ov.classList.remove('hide');setTimeout(()=>btn.focus(),50);
+}
+
+document.getElementById('startBtn').onclick=start;
+const map={W:'w',A:'a',S:'s',D:'d'};
+addEventListener('keydown',e=>{
+  keys[map[e.key]||e.key]=true;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&(state==='play'||document.activeElement===document.body))e.preventDefault();
+  if(e.key===' '&&state!=='play'&&state!=='pause'&&e.target.tagName!=='BUTTON')start();
+  if((e.key==='p'||e.key==='P')&&(state==='play'||state==='pause'))state=state==='play'?'pause':'play';
+});
+addEventListener('keyup',e=>{keys[map[e.key]||e.key]=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state==='play')state='pause';});
+
+stage.addEventListener('pointerdown',e=>{if(state!=='play')return;touch={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!touch||state!=='play')return;const k=W/stage.clientWidth*1.2;
+  P.x=Math.max(10,Math.min(W-10,P.x+(e.clientX-touch.x)*k));P.y=Math.max(10,Math.min(H-10,P.y+(e.clientY-touch.y)*k));touch={x:e.clientX,y:e.clientY};});
+stage.addEventListener('pointerup',()=>touch=null);stage.addEventListener('pointercancel',()=>touch=null);
+
+resize();last=performance.now();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
