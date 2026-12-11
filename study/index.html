@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공부 기록 · Game QA</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root { --bg:#f5f3ee; --panel:#fff; --ink:#16181d; --ink-sub:#5b616e; --ink-faint:#9aa0ab; --line:#e3e0d8; --accent:#2563eb; --accent-soft:#e6edfd; --mono:'JetBrains Mono',ui-monospace,monospace; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Pretendard',sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+.back { display:inline-block; margin-bottom:20px; color:var(--ink-sub); text-decoration:none; font-weight:700; font-size:.9em; }
+.back:hover { color:var(--accent); }
+.doc { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:40px 44px; word-break:keep-all; }
+.kicker { font-family:var(--mono); font-size:.72em; font-weight:700; letter-spacing:.06em; color:var(--accent); }
+.doc h1 { font-size:1.9em; font-weight:900; letter-spacing:-.02em; line-height:1.35; margin:6px 0 18px; }
+.doc h2 { font-size:1.3em; font-weight:800; margin:40px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+
+.doc h3 { font-size:1.08em; font-weight:800; margin:26px 0 8px; color:var(--accent); }
+.doc p { margin-bottom:12px; color:#333843; }
+.doc strong { color:var(--ink); }
+.doc ul, .doc ol { margin:0 0 14px 22px; color:#333843; }
+.doc li { margin-bottom:5px; }
+.doc li > ul, .doc li > ol { margin-top:6px; }
+.doc .sub { font-size:1.1em; font-weight:700; color:var(--ink-sub); margin-top:-10px; }
+.doc hr { border:none; border-top:1px dashed var(--line); margin:28px 0; }
+.tbl { overflow-x:auto; margin:6px 0 18px; border:1px solid var(--line); border-radius:10px; }
+.doc table { width:100%; border-collapse:collapse; font-size:.92em; }
+.doc th { background:var(--bg); font-weight:800; text-align:left; }
+.doc th, .doc td { padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+.doc tr:last-child td { border-bottom:none; }
+.doc a { color:var(--accent); text-underline-offset:3px; }
+@media (max-width:700px) { .doc { padding:26px 20px; } .doc h1 { font-size:1.5em; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="../#assignments">← 포트폴리오로</a>
+<article class="doc">
+<span class="kicker">STUDY · 공부 기록</span>
+<h1>Game QA: 성공적인 게임의 숨은 조력자</h1>
+<ul>
+<li><strong>저자</strong>: 정원철</li>
+<li><strong>출판사</strong>: 한빛미디어</li>
+<li><strong>출판일</strong>: 2011-11-04</li>
+<li><strong>분야</strong>: 게임 QA(품질보증) — 게임 콘텐츠 전공 관련서</li>
+</ul>
+<hr />
+<h2>PART I. 게임 QA의 발전</h2>
+<h3>01장. 게임에 왜 QA가 필요한가?</h3>
+<ul>
+<li>1.1 QA가 뭔가요?</li>
+<li>1.2 게임에도 QA가 필요할까?</li>
+<li>1.3 QA에 대한 오해와 QA의 역할</li>
+</ul>
+<h3>02장. 품질관리의 역사</h3>
+<ul>
+<li>2.1 검사 중심의 품질관리에서 통계적 품질관리로</li>
+<li>2.2 통계적 품질관리의 확대</li>
+<li>2.3 종합적 품질관리(품질보증)에서 품질경영으로의 도약</li>
+<li>2.4 품질경영의 발전</li>
+</ul>
+<h3>03장. 게임 QA의 역사와 배경</h3>
+<ul>
+<li>3.1 품질 저하</li>
+<li>3.2 품질의 중요성</li>
+</ul>
+<h3>04장. 게임 QA는 무얼 하는가?</h3>
+<ul>
+<li>4.1 타 분야(게임 이외)에서의 QA 업무</li>
+<li>4.2 국내 게임 QA의 업무</li>
+<li>4.3 개발 진행에 따른 게임 QA 업무 진행</li>
+<li>4.4 QA 업무 도입 방법</li>
+</ul>
+<h3>05장. QA와 개발 비용</h3>
+<ul>
+<li>5.1 품질 비용의 정의</li>
+<li>5.2 품질 비용 간의 연관성</li>
+</ul>
+<h3>06장. 국내의 게임 QA</h3>
+<ul>
+<li>6.1 국내 게임 QA의 역사 및 형태</li>
+<li>6.2 게임 QA 종사자 인원</li>
+<li>6.3 게임 QA의 발전을 위해서는</li>
+</ul>
+<h3>07장. 게임 QA의 자세</h3>
+<ul>
+<li>7.1 게임 QA가 되기 위한 준비 및 자세</li>
+<li>7.2 게임 QA 모집 요강</li>
+</ul>
+<hr />
+<h2>PART II. 품질보증 활동</h2>
+<h3>08장. 형상 관리와 버전 관리</h3>
+<ul>
+<li>8.1 형상 관리란?</li>
+<li>8.2 빌드 관리 및 버전 관리</li>
+</ul>
+<h3>09장. 품질 계획</h3>
+<ul>
+<li>9.1 품질보증 계획</li>
+<li>9.2 품질 보고</li>
+<li>9.3 리스크 관리</li>
+</ul>
+<h3>10장. 게임 개선 요소 추출</h3>
+<ul>
+<li>10.1 PIT(제품 향상 테스트)</li>
+<li>10.2 검증 포인트 및 종류</li>
+<li>10.3 문서적 검증</li>
+<li>10.4 직접 관찰 테스트</li>
+<li>10.5 설문조사</li>
+<li>10.6 인터뷰</li>
+<li>10.7 데이터 분석</li>
+<li>10.8 개발 내용 확인 및 진행 시기 선정</li>
+</ul>
+<hr />
+<h2>PART III. 게임 테스팅</h2>
+<h3>11장. 소프트웨어 테스팅에 대해</h3>
+<ul>
+<li>11.1 V-모델</li>
+<li>11.2 증명과 검증</li>
+<li>11.3 테스트케이스와 체크리스트</li>
+<li>11.4 기획/명세서 리뷰</li>
+</ul>
+<h3>12장. 게임 테스트 진행 전에</h3>
+<ul>
+<li>12.1 버그 정의 내리기</li>
+<li>12.2 버그 등급 기준 마련하기</li>
+<li>12.3 버그 우선순위 책정하기</li>
+<li>12.4 BTS 구축하기</li>
+<li>12.5 버그 생명 주기 마련하기</li>
+<li>12.6 버그 리포팅 시 주의사항</li>
+<li>12.7 버그 리포팅하기</li>
+</ul>
+<h3>13장. 테스트 프로세스</h3>
+<ul>
+<li>13.1 테스트 계획 및 준비</li>
+<li>13.2 테스트 수행</li>
+<li>13.3 테스트 결과 분석 및 개선</li>
+<li>13.4 게임 테스트 특성 구분 개요</li>
+<li>13.5 기능 테스트</li>
+<li>13.6 밸런스 테스트</li>
+<li>13.7 시스템 테스트</li>
+<li>13.8 서비스 테스트</li>
+<li>13.9 퍼블리싱 테스트</li>
+</ul>
+<h3>14장. 게임 버그 종류와 테스트 유의사항</h3>
+<ul>
+<li>14.1 인공지능과 물리</li>
+<li>14.2 안정성</li>
+<li>14.3 퍼포먼스</li>
+<li>14.4 네트워크</li>
+<li>14.5 맵 버그</li>
+<li>14.6 시각적인 오류</li>
+<li>14.7 소리</li>
+<li>14.8 테스트 기본 원칙</li>
+<li>14.9 테스터의 기본 자질</li>
+<li>14.10 주어진 시간에 테스트하기</li>
+</ul>
+<hr />
+<h2>PART IV. QA조직과 개발 지원</h2>
+<h3>15장. 커뮤니케이션 방법과 QA조직</h3>
+<ul>
+<li>15.1 개발자와의 커뮤니케이션 방법</li>
+<li>15.2 QA조직과 직위</li>
+</ul>
+<h3>16장. 개발 서포트 및 그 외의 실무</h3>
+<ul>
+<li>16.1 자산관리</li>
+<li>16.2 개발 지원</li>
+<li>16.3 교육 지원</li>
+<li>16.4 게임 QA의 미래</li>
+</ul>
+<hr />
+<h2>부록</h2>
+<ul>
+<li>A. 품질보증 계획 양식</li>
+<li>B. 품질 보고서 양식</li>
+<li>C. 제품 개선 테스트 진행 계획 양식</li>
+<li>D. 제품 및 대상에 대한 리뷰 문서 양식</li>
+<li>E. 기획문서 리뷰서 양식</li>
+<li>F. 유용한 웹페이지 소개</li>
+</ul>
+</article>
+</main>
+</body>
+</html>
